@@ -512,6 +512,7 @@
 
     <button class="btn" id="dlBtn" style="margin-top:14px">⤓ Ladda ner rapport (PDF)</button>
     <button class="btn secondary" style="margin-top:10px" onclick="window.print()">Skriv ut / spara sidan</button>
+    <button class="btn secondary" id="restartBtn" style="margin-top:10px">↺ Gör om självskattningen</button>
   </div>
 
   <p class="disclaimer">Vägledande verktyg, inte juridisk rådgivning. Den slutliga bedömningen av om en verksamhet omfattas avgörs av tillsynsmyndigheten och påverkas av undantag och sektorspecifika regler – t.ex. har DORA företräde för finansiella företag, och CER-entiteter pekas ut av myndighet oavsett storlek.</p>
@@ -529,7 +530,7 @@
 //  Cyberbob · Beredskapskoll
 //  Versionering: höj APP_VERSION varje gång en ny fil genereras.
 // =====================================================================
-const APP_VERSION = "2.7";
+const APP_VERSION = "2.8";
 document.getElementById("verLabel").textContent = "v" + APP_VERSION;
 
 // Koppla in ert formulär här (Formspree, Tally, HubSpot eller egen endpoint).
@@ -668,12 +669,13 @@ function evalScope(){
   scopeClass=cls;
   scopeReady=true;startBtn.disabled=false;
 }
-sectorSel.addEventListener("change",evalScope);
-sizeSel.addEventListener("change",evalScope);
-otSel.addEventListener("change",evalScope);
+function onScopeChange(){ if(started) resetAssessment(); else evalScope(); }
+sectorSel.addEventListener("change",onScopeChange);
+sizeSel.addEventListener("change",onScopeChange);
+otSel.addEventListener("change",onScopeChange);
 
 // ---------- build assessment ----------
-let activeAreas=[], totalQuestions=0, lastReport=null;
+let activeAreas=[], totalQuestions=0, lastReport=null, started=false;
 const modulesEl=document.getElementById("modules");
 const assessEl=document.getElementById("assessment");
 const showBtn=document.getElementById("showResult");
@@ -713,6 +715,7 @@ startBtn.addEventListener("click",()=>{
   assessEl.classList.add("show");
   document.querySelector(".meter-bar").classList.add("show");
   startBtn.style.display="none";
+  started=true;
   updateMeter();
   assessEl.scrollIntoView({behavior:"smooth",block:"start"});
 });
@@ -825,6 +828,26 @@ showBtn.addEventListener("click",()=>{
 
   const rw=document.getElementById("resultWrap");rw.classList.add("show");
   rw.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+// ---------- reset / börja om ----------
+function resetAssessment(){
+  document.querySelectorAll('#modules input[type=radio]:checked').forEach(r=>{r.checked=false;});
+  modulesEl.innerHTML="";
+  activeAreas=[]; totalQuestions=0; lastReport=null; started=false;
+  assessEl.classList.remove("show");
+  document.getElementById("resultWrap").classList.remove("show");
+  ticksEl.querySelectorAll(".tick").forEach(t=>{t.style.background="var(--tick-off)";});
+  meterPct.textContent="0%";
+  document.querySelector(".meter-bar").classList.remove("show");
+  startBtn.style.display="";
+  const okMsg=document.getElementById("okMsg"); if(okMsg) okMsg.style.display="none";
+  const em=document.getElementById("email"); if(em) em.value="";
+  evalScope();
+}
+document.getElementById("restartBtn").addEventListener("click",()=>{
+  resetAssessment();
+  document.getElementById("start").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
 // ---------- lead capture ----------
