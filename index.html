@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beredskapskoll – NIS2, DORA, OT/IEC 62443 | Cyberbob</title>
+<meta name="description" content="Kostnadsfri självskattning mot cybersäkerhetslagen (NIS2), DORA och OT/IEC 62443. Ta reda på om ni omfattas, var era största gap finns och vad ni bör göra först.">
+<link rel="icon" type="image/svg+xml" href="cyberbob-favicon.svg">
+<link rel="apple-touch-icon" href="cyberbob-favicon-180.png">
+
+<!-- ===== Delningskort (LinkedIn, Slack, X) – byt ut URL/bild mot er egen ===== -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Är er verksamhet redo för cybersäkerhetslagen (NIS2)?">
+<meta property="og:description" content="Gör en kostnadsfri beredskapskoll mot NIS2, DORA och OT/IEC 62443 på några minuter.">
+<meta property="og:url" content="https://DIN-DOMÄN.se/">
+<meta property="og:image" content="https://DIN-DOMÄN.se/dela-bild.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- ===== BESÖKARRÄKNARE: klistra in ert analytics-snutt här =====
+     Integritetsvänliga, cookiefria alternativ (inget cookie-banner krävs):
+       • Cloudflare Web Analytics (gratis)
+       • GoatCounter (gratis, öppen källkod)
+       • Plausible / Fathom / Simple Analytics (betal, EU-hostat)
+     Exempel (GoatCounter): byt MITT-KONTO mot ert eget.
+     <script data-goatcounter="https://MITT-KONTO.goatcounter.com/count"
+             async src="//gc.zgo.at/count.js"></script>
+============================================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C1824;
+    --ink-soft:#2F4456;
+    --paper:#EBEFF3;
+    --surface:#FCFDFE;
+    --surface-2:#F4F7FA;
+    --line:#D4DCE4;
+    --line-strong:#B4C0CC;
+    --nis2:#0F766E;       /* teal */
+    --nis2-deep:#0A574F;
+    --dora:#3C50B0;       /* indigo – finans */
+    --dora-deep:#2A3A86;
+    --ot:#9A5B12;         /* industri-amber */
+    --ot-deep:#74440D;
+    --amber:#B26A12;
+    --red:#A8323F;
+    --green:#1E7A4D;
+    --tick-off:#C7D1DB;
+    --shadow:0 1px 0 rgba(12,24,36,.04), 0 22px 50px -32px rgba(12,24,36,.5);
+    --r:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;font-family:"Inter",system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(130% 70% at 50% -8%, #F2F6F9 0%, var(--paper) 58%) fixed;
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px 90px;}
+
+  /* ---------- sticky progress ---------- */
+  .meter-bar{display:none;position:sticky;top:0;z-index:40;background:rgba(235,239,243,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .meter-bar.show{display:block;}
+  .meter-inner{max-width:780px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;gap:16px;}
+  .meter-label{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap;}
+  .ticks{display:flex;gap:3px;flex:1;height:20px;}
+  .tick{flex:1;background:var(--tick-off);border-radius:2px;transition:background .35s ease;}
+  .meter-pct{font-family:"Space Mono",monospace;font-weight:700;font-size:17px;min-width:46px;text-align:right;font-variant-numeric:tabular-nums;}
+
+  /* ---------- hero ---------- */
+  header.hero{padding:52px 0 8px;}
+  .eyebrow{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--nis2-deep);margin:0 0 16px;display:flex;align-items:center;gap:10px;}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--nis2);display:inline-block;}
+  h1{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(31px,5.6vw,48px);line-height:1.03;letter-spacing:-.022em;margin:0 0 16px;}
+  .lede{font-size:17px;color:var(--ink-soft);max-width:56ch;margin:0 0 22px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.06em;padding:6px 11px;border-radius:20px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-soft);}
+  .chip b{color:var(--ink);font-weight:700;}
+
+  /* ---------- section eyebrow ---------- */
+  .sec-head{display:flex;align-items:center;gap:14px;margin:46px 0 6px;}
+  .sec-head .n{font-family:"Space Mono",monospace;font-size:13px;font-weight:700;color:var(--nis2-deep);}
+  .sec-head h2{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:24px;letter-spacing:-.015em;margin:0;}
+  .sec-sub{color:var(--ink-soft);font-size:15px;margin:0 0 16px;max-width:62ch;}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px 26px;margin:16px 0;}
+  .card.module{border-top:3px solid var(--nis2);}
+  .card.module[data-reg=dora]{border-top-color:var(--dora);}
+  .card.module[data-reg=ot]{border-top-color:var(--ot);}
+  .module-tag{font-family:"Space Mono",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--nis2-deep);margin:0 0 10px;}
+  .card.module[data-reg=dora] .module-tag{color:var(--dora-deep);}
+  .card.module[data-reg=ot] .module-tag{color:var(--ot-deep);}
+  .card h3.m-name{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:20px;letter-spacing:-.01em;margin:0 0 4px;}
+  .m-sub{color:var(--ink-soft);font-size:14px;margin:0 0 18px;}
+
+  /* ---------- accordion (education) ---------- */
+  .acc{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:10px 0;overflow:hidden;}
+  .acc summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;gap:14px;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:16.5px;}
+  .acc summary::-webkit-details-marker{display:none;}
+  .acc .dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--nis2);}
+  .acc[data-k=dora] .dot{background:var(--dora);}
+  .acc[data-k=cer] .dot{background:var(--green);}
+  .acc[data-k=cra] .dot{background:var(--ot);}
+  .acc[data-k=std] .dot{background:var(--ink-soft);}
+  .acc[data-k=tillsyn] .dot{background:var(--red);}
+  .acc .plus{margin-left:auto;font-family:"Space Mono",monospace;font-size:20px;color:var(--line-strong);transition:transform .2s ease;}
+  .acc[open] .plus{transform:rotate(45deg);color:var(--ink);}
+  .acc .body{padding:0 22px 22px;font-size:14.5px;color:var(--ink-soft);}
+  .acc .body p{margin:0 0 10px;}
+  .acc .body strong{color:var(--ink);}
+  .acc .meta{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.04em;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:10px;margin-top:4px;}
+
+  /* ---------- scope form ---------- */
+  label.field{display:block;font-weight:500;font-size:14px;margin:0 0 7px;}
+  select{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink);appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232F4456' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid2.three{grid-template-columns:1fr 1fr;}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr;}}
+
+  .scope-out{margin-top:18px;padding:16px 18px;border-radius:11px;font-size:14.5px;display:none;}
+  .scope-out.show{display:block;}
+  .scope-out strong{font-family:"Space Grotesk",sans-serif;}
+  .scope-out .also{margin-top:8px;font-size:13.5px;}
+  .scope-out.vasentlig{background:#E4F0EE;border:1px solid #B9D7D1;}
+  .scope-out.viktig{background:#FBF0E0;border:1px solid #ECD6B1;}
+  .scope-out.dora{background:#E9ECF8;border:1px solid #C6CDEE;}
+  .scope-out.utanfor{background:var(--surface-2);border:1px solid var(--line-strong);}
+
+  /* ---------- questions ---------- */
+  .q{padding:16px 0;border-top:1px solid var(--line);}
+  .q:first-of-type{border-top:none;padding-top:2px;}
+  .q-text{font-size:15px;font-weight:500;margin:0 0 11px;}
+  .opts{display:flex;gap:8px;flex-wrap:wrap;}
+  .opt{flex:1 1 0;min-width:80px;}
+  .opt input{position:absolute;opacity:0;pointer-events:none;}
+  .opt label{display:block;text-align:center;font-size:13.5px;font-weight:500;cursor:pointer;padding:9px 6px;border:1px solid var(--line-strong);border-radius:9px;background:#fff;transition:all .15s ease;color:var(--ink-soft);}
+  .opt label:hover{border-color:var(--nis2);color:var(--ink);}
+  .opt input:focus-visible + label{outline:2px solid var(--nis2);outline-offset:2px;}
+  .opt input:checked + label{color:#fff;border-color:transparent;font-weight:600;}
+  .opt.ja input:checked + label{background:var(--nis2);}
+  .opt.delvis input:checked + label{background:var(--amber);}
+  .opt.nej input:checked + label{background:var(--red);}
+  .opt.vet input:checked + label{background:var(--ink-soft);}
+
+  /* ---------- buttons ---------- */
+  .btn{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:16px;background:var(--ink);color:#fff;border:none;border-radius:11px;padding:15px 26px;cursor:pointer;transition:transform .12s ease,background .2s ease;width:100%;}
+  .btn:hover{background:#16293b;}
+  .btn:active{transform:translateY(1px);}
+  .btn:disabled{background:var(--line-strong);cursor:not-allowed;}
+  .btn.secondary{background:#fff;color:var(--ink);border:1px solid var(--line-strong);}
+  .btn.secondary:hover{border-color:var(--nis2);color:var(--nis2-deep);}
+
+  #assessment{display:none;}
+  #assessment.show{display:block;}
+  #resultWrap{display:none;}
+  #resultWrap.show{display:block;animation:rise .5s ease both;}
+  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+
+  /* ---------- result ---------- */
+  .verdict{text-align:center;padding:34px 26px 30px;}
+  .verdict .score{font-family:"Space Mono",monospace;font-weight:700;font-size:clamp(58px,16vw,88px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;}
+  .verdict .band{font-family:"Space Grotesk",sans-serif;font-size:21px;font-weight:600;margin:8px 0 6px;}
+  .verdict .band-sub{color:var(--ink-soft);font-size:14.5px;max-width:48ch;margin:0 auto;}
+
+  .reg-cards{display:grid;grid-template-columns:1fr;gap:12px;}
+  .reg-card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:16px;border-left:4px solid var(--nis2);}
+  .reg-card[data-reg=dora]{border-left-color:var(--dora);}
+  .reg-card[data-reg=ot]{border-left-color:var(--ot);}
+  .reg-card .rc-name{flex:1;}
+  .reg-card .rc-name b{font-family:"Space Grotesk",sans-serif;font-size:16px;display:block;}
+  .reg-card .rc-name span{font-size:12.5px;color:var(--ink-soft);}
+  .reg-card .rc-score{font-family:"Space Mono",monospace;font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;}
+
+  .area-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);}
+  .area-row:first-of-type{border-top:none;}
+  .area-name{flex:1;font-size:14px;font-weight:500;}
+  .area-name small{display:block;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--line-strong);font-weight:400;}
+  .bar{flex:0 0 120px;height:8px;background:var(--surface-2);border-radius:5px;overflow:hidden;}
+  .bar span{display:block;height:100%;border-radius:5px;transition:width .8s cubic-bezier(.2,.7,.2,1);}
+  .area-pct{font-family:"Space Mono",monospace;font-size:13px;font-weight:700;min-width:40px;text-align:right;font-variant-numeric:tabular-nums;}
+
+  .prio{padding:14px 16px;background:#fff;border-radius:0 9px 9px 0;margin:10px 0;border:1px solid var(--line);border-left-width:3px;}
+  .prio h4{margin:0 0 3px;font-family:"Space Grotesk",sans-serif;font-size:15.5px;}
+  .prio p{margin:0;font-size:14px;color:var(--ink-soft);}
+
+  .cta{background:var(--ink);color:#fff;border-radius:var(--r);padding:30px;text-align:center;margin-top:16px;}
+  .cta h3{font-family:"Space Grotesk",sans-serif;font-size:21px;margin:0 0 6px;}
+  .cta p{color:#B6C4D2;font-size:14.5px;margin:0 0 18px;max-width:46ch;margin-left:auto;margin-right:auto;}
+  .cta .row{display:flex;gap:10px;max-width:440px;margin:0 auto;}
+  @media(max-width:480px){.cta .row{flex-direction:column;}}
+  .cta input[type=email]{flex:1;padding:13px 14px;border-radius:10px;border:1px solid #2a4054;background:#091420;color:#fff;font-family:inherit;font-size:15px;}
+  .cta input[type=email]::placeholder{color:#69809a;}
+  .cta button{font-family:"Space Grotesk",sans-serif;font-weight:600;background:var(--nis2);color:#fff;border:none;border-radius:10px;padding:13px 22px;cursor:pointer;white-space:nowrap;}
+  .cta button:hover{background:#13938a;}
+  .cta .ok{color:#9fe0d4;font-size:14px;margin-top:14px;display:none;}
+
+  .disclaimer{font-size:12.5px;color:var(--ink-soft);text-align:center;margin:28px auto 0;max-width:60ch;line-height:1.5;}
+
+  /* ---------- footer ---------- */
+  .footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+  .footer .brand{display:flex;align-items:center;gap:8px;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:13px;color:var(--ink-soft);}
+  .footer .brand .mark{width:18px;height:18px;border-radius:5px;background:linear-gradient(135deg,var(--nis2),var(--dora));display:inline-block;}
+  .footer .ver{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--line-strong);}
+
+  /* ============ Sales / landing shell (v2.2) ============ */
+  .lp-hero{position:relative;overflow:hidden;color:#E9F1F6;
+    background:radial-gradient(110% 75% at 82% -15%, rgba(15,118,110,.30), transparent 58%),radial-gradient(90% 70% at -5% 0%, rgba(60,80,176,.26), transparent 55%),linear-gradient(180deg,#07121E 0%, #0A1726 72%, var(--ink) 100%);}
+  .lp-hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(78% 70% at 50% 28%,#000,transparent 82%);mask-image:radial-gradient(78% 70% at 50% 28%,#000,transparent 82%);}
+  .lp-hero-inner{position:relative;max-width:820px;margin:0 auto;padding:76px 24px 60px;}
+  .lp-logo{display:inline-flex;align-items:center;gap:11px;margin:0 0 30px;}
+  .lp-logo svg{width:34px;height:41px;display:block;filter:drop-shadow(0 4px 14px rgba(15,118,110,.4));}
+  .lp-logo .lp-logo-text{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:23px;letter-spacing:-.01em;color:#fff;}
+  .lp-logo .lp-logo-text small{display:block;font-family:"Space Mono",monospace;font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#7E94A6;margin-top:1px;}
+  .lp-eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7FE6D8;background:rgba(15,118,110,.16);border:1px solid rgba(127,230,216,.28);padding:7px 13px;border-radius:30px;margin:0 0 24px;}
+  .lp-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:#34D3BE;box-shadow:0 0 0 4px rgba(52,211,190,.22);}
+  .lp-h1{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(34px,6vw,56px);line-height:1.02;letter-spacing:-.025em;margin:0 0 20px;color:#fff;}
+  .lp-h1 em{font-style:normal;color:#5EE0CE;}
+  .lp-sub{font-size:18px;line-height:1.55;color:#B7C7D4;max-width:60ch;margin:0 0 30px;}
+  .lp-cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px;}
+  .lp-btn{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:16px;text-decoration:none;padding:15px 26px;border-radius:12px;transition:transform .12s ease,box-shadow .2s ease;}
+  .lp-btn:not(.ghost){background:linear-gradient(135deg,#13a394,#0F766E);color:#fff;box-shadow:0 10px 30px -10px rgba(15,118,110,.7);}
+  .lp-btn:not(.ghost):hover{transform:translateY(-2px);box-shadow:0 16px 38px -12px rgba(15,118,110,.85);}
+  .lp-btn.ghost{background:transparent;color:#D6E2EC;border:1px solid rgba(255,255,255,.2);}
+  .lp-btn.ghost:hover{border-color:rgba(255,255,255,.45);color:#fff;}
+  .lp-trust{font-family:"Space Mono",monospace;font-size:12.5px;letter-spacing:.02em;color:#7E94A6;margin:0;}
+  .lp-stats{background:var(--ink);border-bottom:1px solid rgba(255,255,255,.06);}
+  .lp-stats-inner{max-width:820px;margin:0 auto;padding:2px 24px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .lp-stat b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(22px,3.4vw,31px);color:#fff;letter-spacing:-.02em;}
+  .lp-stat span{font-size:12.5px;color:#8aa0b1;line-height:1.35;display:block;margin-top:3px;}
+  @media(max-width:600px){.lp-stats-inner{grid-template-columns:1fr 1fr;gap:22px 16px;}}
+  .lp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px;}
+  @media(max-width:600px){.lp-steps{grid-template-columns:1fr;}}
+  .lp-step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);}
+  .lp-num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--nis2),var(--dora));color:#fff;font-family:"Space Mono",monospace;font-weight:700;font-size:16px;margin-bottom:12px;}
+  .lp-step h3{font-family:"Space Grotesk",sans-serif;font-size:17px;margin:0 0 5px;}
+  .lp-step p{font-size:14px;color:var(--ink-soft);margin:0;}
+  .lp-value{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px;}
+  @media(max-width:600px){.lp-value{grid-template-columns:1fr;}}
+  .lp-vcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;box-shadow:var(--shadow);border-top:3px solid var(--nis2);}
+  .lp-vcard:nth-child(2){border-top-color:var(--dora);}
+  .lp-vcard:nth-child(3){border-top-color:var(--red);}
+  .lp-vicon{font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--nis2-deep);font-weight:700;margin:0 0 10px;}
+  .lp-vcard:nth-child(2) .lp-vicon{color:var(--dora-deep);}
+  .lp-vcard:nth-child(3) .lp-vicon{color:var(--red);}
+  .lp-vcard h3{font-family:"Space Grotesk",sans-serif;font-size:18px;margin:0 0 6px;letter-spacing:-.01em;}
+  .lp-vcard p{font-size:14px;color:var(--ink-soft);margin:0;line-height:1.5;}
+  .lp-cta-band{text-align:center;padding:30px 24px;margin:18px 0 6px;background:linear-gradient(135deg,rgba(15,118,110,.06),rgba(60,80,176,.06));border:1px solid var(--line);border-radius:var(--r);}
+  .lp-cta-band p{font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:600;margin:0 0 14px;color:var(--ink);}
+  .lp-cta-band .lp-btn{box-shadow:0 10px 28px -12px rgba(15,118,110,.55);}
+
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<div class="meter-bar">
+  <div class="meter-inner">
+    <span class="meter-label">Beredskap</span>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+    <span class="meter-pct" id="meterPct">0%</span>
+  </div>
+</div>
+
+<section class="lp-hero">
+  <div class="lp-hero-inner">
+    <div class="lp-logo">
+      <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><clipPath id="shh"><path d="M50 5 L90 19 V57 C90 87 72 107 50 116 C28 107 10 87 10 57 V19 Z"/></clipPath></defs>
+        <g clip-path="url(#shh)">
+          <polygon points="50,52 50,-160 -150,160" fill="#1B3E73"/>
+          <polygon points="50,52 50,-160 250,160" fill="#1C8C86"/>
+          <polygon points="50,52 -150,160 250,160" fill="#34434F"/>
+          <g stroke="#FAFCFC" stroke-width="3.2" stroke-linecap="round">
+            <line x1="50" y1="52" x2="50" y2="6"/><line x1="50" y1="52" x2="14" y2="92"/><line x1="50" y1="52" x2="86" y2="92"/>
+          </g>
+        </g>
+        <path d="M50 5 L90 19 V57 C90 87 72 107 50 116 C28 107 10 87 10 57 V19 Z" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.4"/>
+        <circle cx="50" cy="52" r="15.5" fill="#FAFCFC"/>
+        <path d="M50 41 L57.5 60 L50 55 L42.5 60 Z" fill="#1B3E73"/>
+      </svg>
+      <span class="lp-logo-text">Cyberbob<small>Resilient by Design</small></span>
+    </div>
+    <p class="lp-eyebrow">Cybersäkerhetslagen i kraft sedan 15 jan 2026</p>
+    <h1 class="lp-h1">Följer er verksamhet den nya <em>cybersäkerhetslagen?</em></h1>
+    <p class="lp-sub">NIS2, DORA och OT/IEC 62443 ställer skarpa krav – med sanktionsavgifter upp till 2 % av omsättningen och personligt ansvar för ledningen. Gör en kostnadsfri beredskapskoll på några minuter och se exakt var era största gap finns.</p>
+    <div class="lp-cta-row">
+      <a class="lp-btn" href="#start">Gör gratis beredskapskoll →</a>
+      <a class="lp-btn ghost" href="#larn">Förstå regelverken</a>
+    </div>
+    <p class="lp-trust">Byggd av säkerhetsspecialister · Inget konto krävs · Resultat direkt</p>
+  </div>
+</section>
+
+<section class="lp-stats">
+  <div class="lp-stats-inner">
+    <div class="lp-stat"><b>15 jan 2026</b><span>Lagen gäller redan</span></div>
+    <div class="lp-stat"><b>upp till 2 %</b><span>av omsättningen i möjliga böter</span></div>
+    <div class="lp-stat"><b>~8 000</b><span>organisationer berörs</span></div>
+    <div class="lp-stat"><b>24 / 72 h</b><span>för incidentrapportering</span></div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <div class="sec-head" style="margin-top:50px"><span class="n">→</span><h2>Så funkar det</h2></div>
+  <div class="lp-steps">
+    <div class="lp-step"><span class="lp-num">1</span><h3>Välj sektor &amp; storlek</h3><p>Vi avgör direkt vilka regelverk som gäller er – NIS2, DORA eller OT/IEC 62443.</p></div>
+    <div class="lp-step"><span class="lp-num">2</span><h3>Svara på frågorna</h3><p>En kort självskattning mot lagens faktiska krav. Inga förkunskaper behövs.</p></div>
+    <div class="lp-step"><span class="lp-num">3</span><h3>Få er beredskapsrapport</h3><p>Poäng per regelverk, gap per område och era tre viktigaste insatser.</p></div>
+  </div>
+
+  <div class="sec-head" style="margin-top:46px"><span class="n">✦</span><h2>Varför göra beredskapskollen?</h2></div>
+  <div class="lp-value">
+    <div class="lp-vcard">
+      <p class="lp-vicon">Klarhet</p>
+      <h3>Vet var ni står</h3>
+      <p>Få en tydlig mognadsbild mot NIS2, DORA och OT/IEC 62443 på några minuter – inte efter veckor av utredning.</p>
+    </div>
+    <div class="lp-vcard">
+      <p class="lp-vicon">Riktning</p>
+      <h3>Prioritera rätt</h3>
+      <p>Se exakt vilka tre insatser som ger störst effekt först, baserat på era svagaste områden.</p>
+    </div>
+    <div class="lp-vcard">
+      <p class="lp-vicon">Trygghet</p>
+      <h3>Undvik sanktioner</h3>
+      <p>Förstå er exponering innan tillsynsmyndigheten gör bedömningen – böterna kan nå 2 % av omsättningen.</p>
+    </div>
+  </div>
+  <div class="lp-cta-band">
+    <p>Redo att se var era gap finns?</p>
+    <a class="lp-btn" href="#start">Starta beredskapskollen →</a>
+  </div>
+
+  <!-- ============ EDUCATION ============ -->
+  <div class="sec-head" id="larn"><span class="n">A</span><h2>Förstå regelverken</h2></div>
+  <p class="sec-sub">Kort om vad som gäller och hur delarna hänger ihop. Fäll ut det ni vill läsa – eller hoppa direkt till självskattningen.</p>
+
+  <details class="acc" data-k="nis2">
+    <summary><span class="dot"></span> NIS2 – cybersäkerhetslagen <span class="plus">+</span></summary>
+    <div class="body">
+      <p><strong>Vad:</strong> EU-direktivet NIS2 (2022/2555) för en hög gemensam cybersäkerhetsnivå, infört i Sverige som cybersäkerhetslagen (2025:1506), i kraft den 15 januari 2026.</p>
+      <p><strong>Vem:</strong> Väsentliga och viktiga entiteter i 18 sektorer som är medelstora eller större. Cirka 8 000 svenska organisationer berörs.</p>
+      <p><strong>Krav:</strong> Anmälan till tillsynsmyndigheten, riskbaserade säkerhetsåtgärder, incidentrapportering (tidig varning inom 24 h, rapport inom 72 h, slutrapport inom en månad), samt en utbildad och ytterst ansvarig ledning. Tillsynen är sektorsvis och sanktionsavgifterna höga.</p>
+      <p class="meta">Direktiv (EU) 2022/2555 · Cybersäkerhetslag (2025:1506) · i kraft 2026-01-15</p>
+    </div>
+  </details>
+
+  <details class="acc" data-k="dora">
+    <summary><span class="dot"></span> DORA – finanssektorns regelverk <span class="plus">+</span></summary>
+    <div class="body">
+      <p><strong>Vad:</strong> EU-förordningen DORA (2022/2554) om digital operativ motståndskraft, i kraft sedan 17 januari 2025. Som förordning gäller den direkt, utan svensk översättningslag.</p>
+      <p><strong>Vem:</strong> Finansiella företag – banker, försäkringsbolag, värdepappersföretag, betaltjänster, m.fl. – och deras kritiska IKT-leverantörer.</p>
+      <p><strong>Lex specialis:</strong> För finansiella företag går DORA före cybersäkerhetslagen när det gäller riskhantering och incidentrapportering. Ni följer alltså DORA i stället för motsvarande NIS2-krav.</p>
+      <p><strong>Fem pelare:</strong> ICT-riskhantering, hantering & rapportering av ICT-incidenter, testning av digital motståndskraft (inkl. hotbildsbaserad penetrationstestning för större aktörer), hantering av tredjepartsrisk, samt informationsdelning om cyberhot.</p>
+      <p class="meta">Förordning (EU) 2022/2554 · i kraft 2025-01-17</p>
+    </div>
+  </details>
+
+  <details class="acc" data-k="cer">
+    <summary><span class="dot"></span> CER – fysisk motståndskraft (systerregelverket) <span class="plus">+</span></summary>
+    <div class="body">
+      <p><strong>Vad:</strong> CER-direktivet (2022/2557) är NIS2:s systerregelverk och handlar om <strong>fysisk och organisatorisk</strong> motståndskraft ur ett allriskperspektiv – inte bara cyber, utan även sabotage, naturhändelser och avbrott. I Sverige införs det genom en ny lag om motståndskraft hos kritiska verksamhetsutövare, som väntas träda i kraft under 2026.</p>
+      <p><strong>Vem:</strong> Till skillnad från NIS2 finns ingen storleksgräns – tillsynsmyndigheten <em>pekar ut</em> vilka som är kritiska verksamhetsutövare. Den som omfattas av CER omfattas i praktiken också av cybersäkerhetslagen.</p>
+      <p><strong>Krav:</strong> Riskbedömning ur allriskperspektiv, fysiskt skydd, personalsäkerhet (inkl. bakgrundskontroller), kontinuitet och incidentrapportering.</p>
+      <p class="meta">Direktiv (EU) 2022/2557 · svensk lag väntas 2026 · entiteter identifieras under 2026</p>
+    </div>
+  </details>
+
+  <details class="acc" data-k="cra">
+    <summary><span class="dot"></span> CRA – cybersäkerhet i produkter <span class="plus">+</span></summary>
+    <div class="body">
+      <p><strong>Vad:</strong> Cyber Resilience Act (2024/2847) ställer cybersäkerhetskrav på <strong>produkter</strong> med digitala element – hårdvara och mjukvara – genom hela livscykeln. Efterlevnad visas med CE-märkning.</p>
+      <p><strong>Vem:</strong> Tillverkare, importörer och distributörer av uppkopplade produkter.</p>
+      <p><strong>När:</strong> Rapporteringsskyldighet för aktivt utnyttjade sårbarheter gäller från 11 september 2026; de fulla kraven från 11 december 2027. "Security by design" blir obligatoriskt – inte ett tillägg i efterhand.</p>
+      <p class="meta">Förordning (EU) 2024/2847 · rapportering 2026-09-11 · fullt 2027-12-11</p>
+    </div>
+  </details>
+
+  <details class="acc" data-k="std">
+    <summary><span class="dot"></span> ISO 27001 & IEC 62443 – så uppfyller man kraven <span class="plus">+</span></summary>
+    <div class="body">
+      <p><strong>Inte lagar, utan standarderna ni inför</strong> för att faktiskt leva upp till regelverken – och för att kunna bevisa det vid en granskning.</p>
+      <p><strong>ISO 27001:</strong> Ledningssystem för informationssäkerhet (ISMS). Organisationens "hur" – styrning, riskhantering och kontroller. Mappar väl mot NIS2:s och DORA:s krav.</p>
+      <p><strong>IEC 62443:</strong> Säkerhet i industriella automations- och styrsystem (OT/ICS). Bygger på zoner och förbindelser ("zones & conduits") och täcker både anläggning, integratör och produkt. Stödjer även efterlevnad av CRA för industriprodukter.</p>
+    </div>
+  </details>
+
+  <details class="acc" data-k="tillsyn">
+    <summary><span class="dot"></span> Tillsyn &amp; sanktioner – vad händer om man inte följer lagen? <span class="plus">+</span></summary>
+    <div class="body">
+      <p><strong>Två kategorier, olika tillsyn.</strong> För <strong>väsentliga</strong> verksamhetsutövare är tillsynen <em>planlagd</em> – myndigheten kan granska proaktivt utan särskild anledning. För <strong>viktiga</strong> är den <em>händelsestyrd</em> – den sker först när myndigheten har skäl att tro att reglerna inte följs, t.ex. efter en incident.</p>
+      <p><strong>Myndighetens verktyg:</strong> regelbundna säkerhetsrevisioner (för väsentliga), riktade revisioner vid särskilda skäl, säkerhetsskanningar, samt förelägganden som kan förenas med vite och drivas igenom med handräckning av Kronofogden. Tillsynen är sektorsvis – MCF samordnar, medan t.ex. Energimyndigheten, PTS och Finansinspektionen ansvarar för sina branscher.</p>
+      <p><strong>Sanktionsavgifter:</strong> lägst 5 000 kr, och högst:</p>
+      <p>· Väsentlig: det högsta av <strong>2 % av global årsomsättning</strong> eller <strong>10 miljoner euro</strong><br>
+      · Viktig: det högsta av <strong>1,4 %</strong> eller <strong>7 miljoner euro</strong><br>
+      · Offentlig verksamhetsutövare: <strong>10 miljoner kronor</strong></p>
+      <p>Avgift kan utlösas av t.ex. otillräcklig riskhantering, bristande säkerhetsåtgärder eller utebliven incidentrapportering. <strong>Personligt ansvar:</strong> för väsentliga aktörer kan en person i ledningsfunktion förbjudas att inneha den om en allvarlig överträdelse skett uppsåtligen eller av grov oaktsamhet – ansvaret når hela vägen upp till styrelsen.</p>
+      <p class="meta">Cybersäkerhetslag (2025:1506) 6–7 kap. · anmälan via MCF:s portal</p>
+    </div>
+  </details>
+
+  <!-- ============ SCOPE ============ -->
+  <div class="sec-head" id="start"><span class="n">B</span><h2>Vad gäller er?</h2></div>
+  <p class="sec-sub">Tre val avgör vilka moduler självskattningen visar.</p>
+
+  <section class="card" id="scopeCard">
+    <div class="grid2">
+      <div>
+        <label class="field" for="sector">Sektor</label>
+        <select id="sector">
+          <option value="" selected disabled>Välj sektor…</option>
+          <optgroup label="Högkritiska sektorer">
+            <option value="v" data-ot="1">Energi (el, fjärrvärme/-kyla, olja, gas, vätgas)</option>
+            <option value="v" data-ot="1">Transport (luft, järnväg, sjö, väg)</option>
+            <option value="v" data-fin="1">Bankverksamhet</option>
+            <option value="v" data-fin="1">Finansmarknadsinfrastruktur</option>
+            <option value="v" data-ot="1">Hälso- och sjukvård</option>
+            <option value="v" data-ot="1">Dricksvatten</option>
+            <option value="v" data-ot="1">Avloppsvatten</option>
+            <option value="v">Digital infrastruktur (DNS, datacenter, moln, IXP)</option>
+            <option value="v">Förvaltning av IKT-tjänster (B2B)</option>
+            <option value="v">Offentlig förvaltning</option>
+            <option value="v">Rymd</option>
+          </optgroup>
+          <optgroup label="Övriga kritiska sektorer">
+            <option value="i">Post- och budtjänster</option>
+            <option value="i" data-ot="1">Avfallshantering</option>
+            <option value="i" data-ot="1">Kemikalier (tillverkning/handel)</option>
+            <option value="i" data-ot="1">Livsmedel (produktion/distribution)</option>
+            <option value="i" data-ot="1">Tillverkning (medicinteknik, elektronik, maskiner, fordon)</option>
+            <option value="i">Digitala leverantörer (marknadsplatser, sökmotorer, plattformar)</option>
+            <option value="i">Forskning</option>
+          </optgroup>
+          <option value="x">Ingen av sektorerna ovan</option>
+        </select>
+      </div>
+      <div>
+        <label class="field" for="size">Storlek</label>
+        <select id="size">
+          <option value="" selected disabled>Välj storlek…</option>
+          <option value="small">Färre än 50 anställda och ≤ 10 MEUR omsättning</option>
+          <option value="medium">50–249 anställda eller ≤ 50 MEUR omsättning</option>
+          <option value="large">250+ anställda eller &gt; 50 MEUR omsättning</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:16px;max-width:50%" class="ot-wrap">
+      <label class="field" for="ot">Har ni industriella styr-/OT-system (t.ex. SCADA, PLC, processtyrning)?</label>
+      <select id="ot">
+        <option value="" selected disabled>Välj…</option>
+        <option value="yes">Ja, vi har OT-/styrsystemsmiljö</option>
+        <option value="no">Nej, enbart IT</option>
+      </select>
+    </div>
+    <div class="scope-out" id="scopeOut"></div>
+  </section>
+
+  <button class="btn" id="startBtn" disabled style="margin-top:6px">Påbörja självskattningen</button>
+
+  <!-- ============ ASSESSMENT (dynamic) ============ -->
+  <div id="assessment">
+    <div class="sec-head"><span class="n">C</span><h2>Självskattning</h2></div>
+    <p class="sec-sub" id="assessSub"></p>
+    <div id="modules"></div>
+    <button class="btn" id="showResult" disabled>Visa min beredskapsrapport</button>
+  </div>
+
+  <!-- ============ RESULT ============ -->
+  <div id="resultWrap">
+    <div class="sec-head"><span class="n">D</span><h2>Er beredskapsrapport</h2></div>
+
+    <div class="card verdict">
+      <div class="score" id="finalScore">0%</div>
+      <div class="band" id="bandTitle"></div>
+      <p class="band-sub" id="bandSub"></p>
+    </div>
+
+    <div class="card">
+      <h3 class="m-name">Per regelverk</h3>
+      <p class="m-sub">Så fördelar sig er beredskap mellan de regelverk som gäller er.</p>
+      <div class="reg-cards" id="regCards"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="m-name">Per område</h3>
+      <p class="m-sub">De svagaste områdena bör prioriteras först.</p>
+      <div id="areaBreakdown"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="m-name">Era tre viktigaste insatser</h3>
+      <p class="m-sub">En prioriterad startpunkt, baserad på var gapet är störst.</p>
+      <div id="roadmap"></div>
+    </div>
+
+    <div class="cta">
+      <h3>Vill ni ha en fullständig nulägesanalys?</h3>
+      <p>Få rapporten skickad till er – med en konkret åtgärdsplan mot lagen, ISO 27001 och IEC 62443.</p>
+      <div class="row">
+        <input type="email" id="email" placeholder="namn@verksamhet.se" aria-label="E-postadress">
+        <button id="sendBtn">Skicka rapport</button>
+      </div>
+      <div class="ok" id="okMsg">Tack! Vi återkommer med er rapport inom kort.</div>
+    </div>
+
+    <button class="btn" id="dlBtn" style="margin-top:14px">⤓ Ladda ner rapport (PDF)</button>
+    <button class="btn secondary" style="margin-top:10px" onclick="window.print()">Skriv ut / spara sidan</button>
+  </div>
+
+  <p class="disclaimer">Vägledande verktyg, inte juridisk rådgivning. Den slutliga bedömningen av om en verksamhet omfattas avgörs av tillsynsmyndigheten och påverkas av undantag och sektorspecifika regler – t.ex. har DORA företräde för finansiella företag, och CER-entiteter pekas ut av myndighet oavsett storlek.</p>
+
+  <div class="footer">
+    <span class="brand"><span class="mark"></span> Cyberbob · 2026</span>
+    <span class="ver" id="verLabel"></span>
+  </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// =====================================================================
+//  Cyberbob · Beredskapskoll
+//  Versionering: höj APP_VERSION varje gång en ny fil genereras.
+// =====================================================================
+const APP_VERSION = "2.6";
+document.getElementById("verLabel").textContent = "v" + APP_VERSION;
+
+// Koppla in ert formulär här (Formspree, Tally, HubSpot eller egen endpoint).
+// Lämna tomt för demoläge (visar bara bekräftelse).
+const FORM_ENDPOINT = "";
+
+// ---------- modeldata ----------
+const OPTS=[
+  {v:1,   label:"Ja",     cls:"ja"},
+  {v:0.5, label:"Delvis", cls:"delvis"},
+  {v:0,   label:"Nej",    cls:"nej"},
+  {v:0,   label:"Vet ej", cls:"vet"}
+];
+
+const NIS2_AREAS=[
+  {id:"styrning", reg:"nis2", name:"Styrning & ledningsansvar", tag:"NIS2 · Art. 20 + anmälan",
+   sub:"Lagen kräver att ni anmält er och att ledningen är utbildad och ytterst ansvarig.",
+   q:["Har ni utsett en ansvarig och anmält verksamheten till tillsynsmyndigheten?",
+      "Har ledning/styrelse genomgått cybersäkerhetsutbildning och godkänt era säkerhetsåtgärder?"]},
+  {id:"risk", reg:"nis2", name:"Riskhantering & policyer", tag:"NIS2 · Art. 21.2 a, f",
+   sub:"Systematisk riskanalys, en beslutad säkerhetspolicy och uppföljning av att åtgärderna fungerar.",
+   q:["Genomför ni regelbundna, dokumenterade riskanalyser av era nätverks- och informationssystem?",
+      "Finns en beslutad säkerhetspolicy, och utvärderar ni regelbundet om åtgärderna är effektiva?"]},
+  {id:"incident", reg:"nis2", name:"Incidenthantering & rapportering", tag:"NIS2 · Art. 21.2 b, Art. 23",
+   sub:"Betydande incidenter ska upptäckas, hanteras och rapporteras inom snäva tidsramar.",
+   q:["Har ni en process för att upptäcka och hantera säkerhetsincidenter?",
+      "Kan ni lämna tidig varning inom 24 h, rapport inom 72 h och slutrapport inom en månad?"]},
+  {id:"kontinuitet", reg:"nis2", name:"Kontinuitet, backup & krishantering", tag:"NIS2 · Art. 21.2 c",
+   sub:"Säkerhetskopiering, katastrofåterställning och krishantering.",
+   q:["Tar ni säkerhetskopior och testar regelbundet att ni kan återställa system och data?",
+      "Finns en kontinuitets- och krishanteringsplan för allvarliga driftstörningar?"]},
+  {id:"leverantor", reg:"nis2", name:"Försörjningskedjans säkerhet", tag:"NIS2 · Art. 21.2 d",
+   sub:"Säkerhetskraven gäller även era leverantörer och underleverantörer.",
+   q:["Ställer ni säkerhetskrav på och följer upp era IT- och tjänsteleverantörer?",
+      "Har ni överblick över vilka leverantörer som är kritiska för er drift?"]},
+  {id:"utveckling", reg:"nis2", name:"Säker utveckling, drift & sårbarheter", tag:"NIS2 · Art. 21.2 e",
+   sub:"Säkerhet vid anskaffning, utveckling och underhåll – inklusive sårbarhetshantering.",
+   q:["Beaktas säkerhet vid anskaffning, utveckling och underhåll av era system?",
+      "Har ni en process för att upptäcka, åtgärda och hantera sårbarheter (patchning)?"]},
+  {id:"hygien", reg:"nis2", name:"Cyberhygien & utbildning", tag:"NIS2 · Art. 21.2 g",
+   sub:"Grundläggande cyberhygien och återkommande utbildning av personalen.",
+   q:["Får personalen regelbunden utbildning i grundläggande cyberhygien?"]},
+  {id:"krypto", reg:"nis2", name:"Kryptografi & kryptering", tag:"NIS2 · Art. 21.2 h",
+   sub:"Policy och praktik för kryptering av känslig information.",
+   q:["Krypterar ni känslig information systematiskt, både vid lagring och överföring?"]},
+  {id:"atkomst", reg:"nis2", name:"Åtkomst, personal & tillgångar", tag:"NIS2 · Art. 21.2 i",
+   sub:"Personalsäkerhet, åtkomststyrning och hantering av tillgångar.",
+   q:["Har ni styrd åtkomstkontroll med behörigheter efter behov (least privilege)?",
+      "Har ni en aktuell förteckning över era informationstillgångar och system?"]},
+  {id:"auth", reg:"nis2", name:"Autentisering & säkrad kommunikation", tag:"NIS2 · Art. 21.2 j",
+   sub:"Flerfaktor, säkrad kommunikation och nödkommunikation.",
+   q:["Använder ni flerfaktorsautentisering för åtkomst till känsliga system?",
+      "Har ni säkrade kommunikations- och nödkommunikationslösningar vid en kris?"]}
+];
+
+const OT_AREAS=[
+  {id:"ot_inv", reg:"ot", name:"Tillgångsinventering OT", tag:"IEC 62443-2-1",
+   sub:"Du kan inte skydda det du inte känner till.",
+   q:["Har ni en aktuell inventering av era OT-/styrsystem (PLC, RTU, HMI, SCADA)?"]},
+  {id:"ot_seg", reg:"ot", name:"IT/OT-segmentering", tag:"IEC 62443 · zoner & conduits",
+   sub:"Tydlig uppdelning i zoner och kontrollerade förbindelser mellan IT och OT.",
+   q:["Är OT-nätet segmenterat från IT-nätet med kontrollerade förbindelser (zoner & conduits)?"]},
+  {id:"ot_remote", reg:"ot", name:"Säker fjärråtkomst till OT", tag:"IEC 62443-3-3",
+   sub:"Fjärråtkomst är en vanlig väg in i industrimiljöer.",
+   q:["Är fjärråtkomst till OT-miljön starkt skyddad (MFA, bastion/jumphost, loggning)?"]},
+  {id:"ot_patch", reg:"ot", name:"Sårbarhets- & patchhantering i OT", tag:"IEC 62443-2-3",
+   sub:"Patchning i OT kräver hänsyn till drift och tillgänglighet.",
+   q:["Har ni en process för sårbarhets- och patchhantering anpassad för OT-miljöns driftkrav?"]},
+  {id:"ot_mon", reg:"ot", name:"Övervakning & detektering i OT", tag:"IEC 62443-3-3",
+   sub:"Förmåga att upptäcka avvikelser i industrinätet.",
+   q:["Övervakar ni OT-nätet för avvikelser och misstänkt aktivitet?"]},
+  {id:"ot_sup", reg:"ot", name:"Säkerhetskrav på OT-leverantörer", tag:"IEC 62443-2-4",
+   sub:"Integratörer och leverantörer ska uppfylla definierade säkerhetskrav.",
+   q:["Ställer ni säkerhetskrav på era systemintegratörer och OT-leverantörer?"]}
+];
+
+const DORA_AREAS=[
+  {id:"dora_risk", reg:"dora", name:"ICT-riskhanteringsram", tag:"DORA · Pelare 1",
+   sub:"Ett ramverk för ICT-risk med tydligt ledningsansvar.",
+   q:["Har ni ett dokumenterat ICT-riskhanteringsramverk som ledningsorganet äger och godkänner?"]},
+  {id:"dora_inc", reg:"dora", name:"ICT-incidenter: hantering & rapportering", tag:"DORA · Pelare 2",
+   sub:"Klassificering och rapportering av allvarliga ICT-incidenter till tillsynsmyndigheten.",
+   q:["Klassificerar och rapporterar ni allvarliga ICT-incidenter enligt DORA:s tidsramar?"]},
+  {id:"dora_test", reg:"dora", name:"Testning av digital motståndskraft", tag:"DORA · Pelare 3",
+   sub:"Återkommande testprogram, inkl. hotbildsbaserad penetrationstestning (TLPT) för större aktörer.",
+   q:["Har ni ett program för motståndskraftstestning, och hotbildsbaserad penntest (TLPT) om ni omfattas?"]},
+  {id:"dora_tp", reg:"dora", name:"Hantering av tredjepartsrisk (IKT)", tag:"DORA · Pelare 4",
+   sub:"Register över IKT-leverantörer, avtalskrav och exitstrategier.",
+   q:["Har ni ett register över IKT-tredjepartsleverantörer med DORA-anpassade avtal och exitstrategier?",
+      "Har ni koll på koncentrationsrisk mot kritiska IKT-leverantörer?"]},
+  {id:"dora_share", reg:"dora", name:"Informationsdelning om cyberhot", tag:"DORA · Pelare 5",
+   sub:"Delning av hotinformation med andra aktörer.",
+   q:["Deltar ni i, eller har ni rutiner för, delning av information om cyberhot?"]}
+];
+
+// ---------- ticks ----------
+const TICKCOUNT=26;
+const ticksEl=document.getElementById("ticks");
+for(let i=0;i<TICKCOUNT;i++){const t=document.createElement("div");t.className="tick";ticksEl.appendChild(t);}
+
+// ---------- scope ----------
+const sectorSel=document.getElementById("sector");
+const sizeSel=document.getElementById("size");
+const otSel=document.getElementById("ot");
+const scopeOut=document.getElementById("scopeOut");
+const startBtn=document.getElementById("startBtn");
+let scopeReady=false, isFinance=false, hasOT=false, scopeClass="";
+
+function evalScope(){
+  const opt=sectorSel.selectedOptions[0];
+  const sec=sectorSel.value, size=sizeSel.value, ot=otSel.value;
+  isFinance = opt ? opt.dataset.fin==="1" : false;
+  hasOT = ot==="yes";
+  if(!sec||!size||!ot){scopeReady=false;startBtn.disabled=true;return;}
+
+  let cls,msg,also="";
+  if(isFinance){
+    cls="dora";
+    msg=`<strong>DORA gäller er.</strong> Som finansiell aktör följer ni DORA, som har företräde framför cybersäkerhetslagen (lex specialis) för riskhantering och incidentrapportering. Självskattningen visar DORA:s fem pelare.`;
+  } else if(sec==="x"||size==="small"){
+    cls="utanfor";
+    msg=`<strong>Sannolikt utanför</strong> det direkta tillämpningsområdet för cybersäkerhetslagen. Undantag finns dock – viss digital infrastruktur och offentlig förvaltning omfattas oavsett storlek, och ni kan beröras som leverantör. Självskattningen körs som rekommenderad god praxis.`;
+  } else if(sec==="v"&&size==="large"){
+    cls="vasentlig";
+    msg=`<strong>Väsentlig entitet.</strong> Ni omfattas av cybersäkerhetslagens striktaste krav och proaktiv tillsyn.`;
+  } else {
+    cls="viktig";
+    msg=`<strong>Viktig entitet.</strong> Ni omfattas av cybersäkerhetslagens fulla krav, med tillsyn i efterhand.`;
+  }
+  if(hasOT){also=`<div class="also">↳ Industriell OT-miljö angiven – en gren för <strong>OT-säkerhet (IEC 62443)</strong> läggs till.</div>`;}
+  if(!isFinance && (opt && opt.dataset.ot==="1") && !hasOT){
+    also+=`<div class="also">↳ Sektorn har ofta OT – stäm av om ni har styrsystem som bör ingå.</div>`;
+  }
+  scopeOut.className="scope-out show "+cls;
+  scopeOut.innerHTML=msg+also;
+  scopeClass=cls;
+  scopeReady=true;startBtn.disabled=false;
+}
+sectorSel.addEventListener("change",evalScope);
+sizeSel.addEventListener("change",evalScope);
+otSel.addEventListener("change",evalScope);
+
+// ---------- build assessment ----------
+let activeAreas=[], totalQuestions=0, lastReport=null;
+const modulesEl=document.getElementById("modules");
+const assessEl=document.getElementById("assessment");
+const showBtn=document.getElementById("showResult");
+
+startBtn.addEventListener("click",()=>{
+  // välj moduler
+  activeAreas = isFinance ? [...DORA_AREAS] : [...NIS2_AREAS];
+  if(hasOT) activeAreas = activeAreas.concat(OT_AREAS);
+
+  // bygg
+  modulesEl.innerHTML="";
+  let qc=0;
+  const regNames={nis2:"Cybersäkerhetslagen / NIS2", dora:"DORA", ot:"OT-säkerhet / IEC 62443"};
+  let lastReg=null;
+  activeAreas.forEach((area)=>{
+    const card=document.createElement("section");
+    card.className="card module";
+    card.dataset.reg=area.reg;
+    let html=`<p class="module-tag">${area.tag}</p><h3 class="m-name">${area.name}</h3><p class="m-sub">${area.sub}</p>`;
+    area.q.forEach(q=>{
+      const qid="q"+(qc++);
+      html+=`<div class="q"><p class="q-text">${q}</p><div class="opts">`;
+      OPTS.forEach((o,oi)=>{
+        html+=`<div class="opt ${o.cls}"><input type="radio" name="${qid}" id="${qid}_${oi}" value="${o.v}" data-area="${area.id}" data-reg="${area.reg}"><label for="${qid}_${oi}">${o.label}</label></div>`;
+      });
+      html+=`</div></div>`;
+    });
+    card.innerHTML=html;
+    modulesEl.appendChild(card);
+  });
+  totalQuestions=qc;
+
+  const regs=[...new Set(activeAreas.map(a=>a.reg))].map(r=>regNames[r]);
+  document.getElementById("assessSub").textContent =
+    `Baserat på era val täcker självskattningen: ${regs.join(" + ")}. ${totalQuestions} frågor.`;
+
+  assessEl.classList.add("show");
+  document.querySelector(".meter-bar").classList.add("show");
+  startBtn.style.display="none";
+  updateMeter();
+  assessEl.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+// ---------- live meter ----------
+const meterPct=document.getElementById("meterPct");
+function gather(){
+  let answered=0,score=0;const aS={},aC={},rS={},rC={};
+  activeAreas.forEach(a=>{aS[a.id]=0;aC[a.id]=0;rS[a.reg]=rS[a.reg]||0;rC[a.reg]=rC[a.reg]||0;});
+  document.querySelectorAll("#modules input[type=radio]:checked").forEach(r=>{
+    answered++;const v=parseFloat(r.value);
+    score+=v;aS[r.dataset.area]+=v;aC[r.dataset.area]++;rS[r.dataset.reg]+=v;rC[r.dataset.reg]++;
+  });
+  return {answered,score,aS,rS};
+}
+function updateMeter(){
+  const {answered}=gather();
+  const frac=totalQuestions?answered/totalQuestions:0;
+  const lit=Math.round(frac*TICKCOUNT);
+  ticksEl.querySelectorAll(".tick").forEach((t,i)=>{t.style.background=i<lit?"var(--nis2)":"var(--tick-off)";});
+  meterPct.textContent=Math.round(frac*100)+"%";
+  showBtn.disabled=!(answered===totalQuestions&&totalQuestions>0);
+  showBtn.textContent=(answered<totalQuestions)?`Visa min beredskapsrapport  (${answered}/${totalQuestions})`:"Visa min beredskapsrapport";
+}
+modulesEl.addEventListener("change",updateMeter);
+
+// ---------- results ----------
+const BANDS=[
+  {min:0, cls:"red",   t:"Betydande gap",               s:"Flera grundkrav saknas. Här finns reell risk för sanktioner – men också en tydlig startpunkt. En strukturerad åtgärdsplan ger snabb effekt."},
+  {min:40,cls:"amber", t:"På väg, men luckor kvarstår", s:"Ni har börjat, men viktiga delar är ofullständiga. Att stänga de svagaste områdena bör prioriteras medan fler föreskrifter träder i kraft under 2026."},
+  {min:70,cls:"teal",  t:"God grund",                   s:"En solid bas finns. Fokusera på att formalisera, dokumentera och kunna bevisa efterlevnad – det är ofta där tillsynen tittar."},
+  {min:90,cls:"green", t:"Stark beredskap",             s:"Ni ligger långt framme. Nästa steg är kontinuerlig uppföljning och att vara redo att visa upp efterlevnad vid en granskning."}
+];
+function bandFor(p){let b=BANDS[0];BANDS.forEach(x=>{if(p>=x.min)b=x;});return b;}
+function colorFor(p){return p>=70?"var(--nis2)":p>=40?"var(--amber)":"var(--red)";}
+const REG_LABEL={nis2:{n:"Cybersäkerhetslagen / NIS2",s:"Organisationens cybersäkerhet"},dora:{n:"DORA",s:"Finanssektorns motståndskraft"},ot:{n:"OT-säkerhet / IEC 62443",s:"Industriella styrsystem"}};
+
+const ROADMAP={
+  styrning:{h:"Sätt styrning och utbilda ledningen",p:"Utse ansvarig, anmäl verksamheten och utbilda ledningen – ett uttryckligt och personligt ansvar i lagen."},
+  risk:{h:"Etablera systematisk riskhantering",p:"Inför återkommande riskanalyser och en levande säkerhetspolicy, och följ upp att åtgärderna fungerar."},
+  incident:{h:"Bygg incident- och rapporteringsförmåga",p:"Säkra att ni kan upptäcka, hantera och rapportera betydande incidenter inom 24/72-timmars- och enmånadsfristerna."},
+  kontinuitet:{h:"Säkra kontinuitet och återställning",p:"Testa backuper och ta fram en kontinuitets- och krisplan för allvarliga störningar."},
+  leverantor:{h:"Ta kontroll över leverantörskedjan",p:"Kartlägg kritiska leverantörer och för in säkerhetskrav och uppföljning i avtalen."},
+  utveckling:{h:"Bygg in säkerhet och hantera sårbarheter",p:"Inför säkerhetskrav i anskaffning/utveckling och en strukturerad sårbarhets- och patchprocess."},
+  hygien:{h:"Höj cyberhygienen",p:"Inför återkommande utbildning i grundläggande cyberhygien för all personal."},
+  krypto:{h:"Inför systematisk kryptering",p:"Ta fram en kryptopolicy och kryptera känslig information i vila och under överföring."},
+  atkomst:{h:"Stärk åtkomst och tillgångskontroll",p:"Inför least privilege-åtkomst och en aktuell förteckning över system och informationstillgångar."},
+  auth:{h:"Inför MFA och säkrad kommunikation",p:"Aktivera flerfaktorsautentisering och säkra kommunikations- och nödkanaler."},
+  ot_inv:{h:"Inventera er OT-miljö",p:"Skapa en aktuell förteckning över styrsystem (PLC, RTU, HMI, SCADA) som grund för allt OT-skydd."},
+  ot_seg:{h:"Segmentera IT från OT",p:"Inför zoner och kontrollerade förbindelser mellan IT- och OT-nät enligt IEC 62443."},
+  ot_remote:{h:"Säkra fjärråtkomst till OT",p:"Skydda fjärråtkomst med MFA, jumphost och loggning."},
+  ot_patch:{h:"Hantera OT-sårbarheter driftsäkert",p:"Inför en patch- och sårbarhetsprocess anpassad efter OT-miljöns tillgänglighetskrav."},
+  ot_mon:{h:"Övervaka OT-nätet",p:"Inför avvikelse- och hotövervakning i industrinätet."},
+  ot_sup:{h:"Ställ krav på OT-leverantörer",p:"Inför säkerhetskrav på integratörer och leverantörer enligt IEC 62443-2-4."},
+  dora_risk:{h:"Formalisera ICT-riskramverket",p:"Dokumentera ett ICT-riskhanteringsramverk som ledningsorganet äger och godkänner."},
+  dora_inc:{h:"Klassificera och rapportera ICT-incidenter",p:"Inför process för klassificering och rapportering av allvarliga ICT-incidenter enligt DORA."},
+  dora_test:{h:"Testa er digitala motståndskraft",p:"Bygg ett testprogram och förbered hotbildsbaserad penntest (TLPT) om ni omfattas."},
+  dora_tp:{h:"Få kontroll på tredjepartsrisk",p:"Upprätta ett IKT-leverantörsregister med DORA-anpassade avtal, exitstrategier och koncentrationsanalys."},
+  dora_share:{h:"Etablera hotinformationsdelning",p:"Inför rutiner för att dela och ta emot information om cyberhot."}
+};
+
+showBtn.addEventListener("click",()=>{
+  const {score,aS,rS}=gather();
+  const overall=Math.round((score/totalQuestions)*100);
+
+  document.getElementById("finalScore").textContent=overall+"%";
+  document.getElementById("finalScore").style.color=colorFor(overall);
+  const band=bandFor(overall);
+  document.getElementById("bandTitle").textContent=band.t;
+  document.getElementById("bandSub").textContent=band.s;
+
+  // per regulation
+  const regCounts={};
+  activeAreas.forEach(a=>{regCounts[a.reg]=(regCounts[a.reg]||0)+a.q.length;});
+  const rc=document.getElementById("regCards");rc.innerHTML="";
+  Object.keys(regCounts).forEach(reg=>{
+    const pct=Math.round((rS[reg]/regCounts[reg])*100);
+    const d=document.createElement("div");d.className="reg-card";d.dataset.reg=reg;
+    d.innerHTML=`<div class="rc-name"><b>${REG_LABEL[reg].n}</b><span>${REG_LABEL[reg].s}</span></div><div class="rc-score" style="color:${colorFor(pct)}">${pct}%</div>`;
+    rc.appendChild(d);
+  });
+
+  // per area
+  const bd=document.getElementById("areaBreakdown");bd.innerHTML="";
+  const ranked=[];
+  activeAreas.forEach(a=>{
+    const pct=Math.round((aS[a.id]/a.q.length)*100);
+    ranked.push({id:a.id,name:a.name,tag:a.tag,pct});
+    const row=document.createElement("div");row.className="area-row";
+    row.innerHTML=`<span class="area-name">${a.name}<small>${a.tag}</small></span><span class="bar"><span style="width:${pct}%;background:${colorFor(pct)}"></span></span><span class="area-pct">${pct}%</span>`;
+    bd.appendChild(row);
+  });
+
+  // roadmap – 3 lowest
+  ranked.sort((x,y)=>x.pct-y.pct);
+  const rm=document.getElementById("roadmap");rm.innerHTML="";
+  ranked.slice(0,3).forEach(r=>{
+    const it=ROADMAP[r.id];if(!it)return;
+    const d=document.createElement("div");d.className="prio";d.style.borderLeftColor=colorFor(r.pct);
+    d.innerHTML=`<h4>${it.h}</h4><p>${it.p}</p>`;rm.appendChild(d);
+  });
+
+  lastReport={
+    overall, band:band.t, bandSub:band.s,
+    scope: document.getElementById("scopeOut").textContent.trim(),
+    regs: Object.keys(regCounts).map(r=>({name:REG_LABEL[r].n, pct:Math.round((rS[r]/regCounts[r])*100)})),
+    areas: activeAreas.map(a=>({name:a.name, tag:a.tag, pct:Math.round((aS[a.id]/a.q.length)*100)})),
+    roadmap: ranked.slice(0,3).map(r=>ROADMAP[r.id]).filter(Boolean)
+  };
+
+  const rw=document.getElementById("resultWrap");rw.classList.add("show");
+  rw.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+// ---------- lead capture ----------
+document.getElementById("sendBtn").addEventListener("click",async()=>{
+  const input=document.getElementById("email");
+  const okMsg=document.getElementById("okMsg");
+  const btn=document.getElementById("sendBtn");
+  const e=input.value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){input.focus();return;}
+
+  const payload={
+    email:e,
+    beredskap: lastReport?lastReport.overall+"%":"",
+    regelverk: lastReport?lastReport.regs.map(r=>r.name+" "+r.pct+"%").join(", "):"",
+    _subject:"Ny beredskapskoll-lead"
+  };
+
+  if(!FORM_ENDPOINT){
+    okMsg.style.color="#9fe0d4";
+    okMsg.textContent="Demoläge: koppla in FORM_ENDPOINT i koden så landar leaden i din inkorg.";
+    okMsg.style.display="block";
+    return;
+  }
+  btn.disabled=true;const orig=btn.textContent;btn.textContent="Skickar…";
+  try{
+    const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    okMsg.style.color="#9fe0d4";
+    okMsg.textContent="Tack! Vi återkommer med er rapport inom kort.";
+    okMsg.style.display="block";input.value="";
+  }catch(err){
+    okMsg.style.color="#ffb4b4";
+    okMsg.textContent="Något gick fel – försök igen, eller mejla oss direkt.";
+    okMsg.style.display="block";
+  }finally{btn.disabled=false;btn.textContent=orig;}
+});
+
+// ---------- ladda ner PDF ----------
+function rgbFor(p){return p>=70?[15,118,110]:p>=40?[178,106,18]:[168,50,63];}
+document.getElementById("dlBtn").addEventListener("click",()=>{
+  if(!lastReport) return;
+  if(!(window.jspdf&&window.jspdf.jsPDF)){window.print();return;} // fallback om biblioteket inte laddats
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({unit:"pt",format:"a4"});
+  const pw=doc.internal.pageSize.getWidth(), ph=doc.internal.pageSize.getHeight();
+  const M=48; let y=64;
+  const foot=()=>{doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(150,160,170);
+    doc.text("Cyberbob · 2026 · v"+APP_VERSION+"  ·  Vägledande verktyg, ej juridisk rådgivning",M,ph-28);};
+  const ensure=(n)=>{if(y+n>ph-50){foot();doc.addPage();y=64;}};
+
+  doc.setFillColor(12,24,36);doc.rect(0,0,pw,10,'F');
+  doc.setFont("helvetica","bold");doc.setFontSize(22);doc.setTextColor(12,24,36);
+  doc.text("Beredskapsrapport",M,y);y+=20;
+  doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(95,110,123);
+  doc.text("NIS2 · DORA · OT/IEC 62443     |     "+new Date().toLocaleDateString("sv-SE"),M,y);y+=14;
+  doc.setDrawColor(214,220,227);doc.line(M,y,pw-M,y);y+=26;
+
+  // scope
+  doc.setFontSize(10.5);doc.setTextColor(47,68,86);
+  const sc=doc.splitTextToSize(lastReport.scope,pw-2*M);
+  doc.text(sc,M,y);y+=sc.length*14+18;
+
+  // overall
+  const oc=rgbFor(lastReport.overall);
+  doc.setFont("helvetica","bold");doc.setFontSize(38);doc.setTextColor(oc[0],oc[1],oc[2]);
+  doc.text(lastReport.overall+"%",M,y+12);
+  doc.setFontSize(14);doc.setTextColor(12,24,36);doc.text(lastReport.band,M+130,y-4);
+  doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(95,110,123);
+  const bs=doc.splitTextToSize(lastReport.bandSub,pw-M-(M+130));doc.text(bs,M+130,y+10);
+  y+=Math.max(34,bs.length*12)+24;
+
+  const heading=(t)=>{ensure(40);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(12,24,36);doc.text(t,M,y);y+=8;doc.setDrawColor(228,233,238);doc.line(M,y,pw-M,y);y+=16;};
+
+  heading("Per regelverk");
+  lastReport.regs.forEach(r=>{ensure(20);const c=rgbFor(r.pct);
+    doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(40,55,68);doc.text(r.name,M,y);
+    doc.setFont("helvetica","bold");doc.setTextColor(c[0],c[1],c[2]);doc.text(r.pct+"%",pw-M,y,{align:"right"});y+=20;});
+  y+=8;
+
+  heading("Per område");
+  lastReport.areas.forEach(a=>{ensure(20);const c=rgbFor(a.pct);
+    doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(40,55,68);doc.text(a.name,M,y);
+    doc.setFontSize(7.5);doc.setTextColor(150,160,170);doc.text(a.tag,M,y+10);
+    doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(c[0],c[1],c[2]);doc.text(a.pct+"%",pw-M,y,{align:"right"});y+=24;});
+  y+=8;
+
+  heading("Era tre viktigaste insatser");
+  lastReport.roadmap.forEach((it,i)=>{ensure(46);
+    doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(15,118,110);
+    doc.text((i+1)+".  "+it.h,M,y);y+=15;
+    doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(80,95,108);
+    const pp=doc.splitTextToSize(it.p,pw-2*M-14);doc.text(pp,M+14,y);y+=pp.length*12+14;});
+
+  foot();
+  doc.save("beredskapsrapport-cyberbob.pdf");
+});
+</script>
+</body>
+</html>
