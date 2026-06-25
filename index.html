@@ -254,6 +254,26 @@
   .lp-cta-band p{font-family:"Space Grotesk",sans-serif;font-size:18px;font-weight:600;margin:0 0 14px;color:var(--ink);}
   .lp-cta-band .lp-btn{box-shadow:0 10px 28px -12px rgba(15,118,110,.55);}
 
+  /* term-tooltips */
+  .term{border-bottom:1px dotted currentColor;cursor:help;position:relative;outline:none;}
+  .term::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);width:max-content;max-width:250px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.45;font-weight:400;letter-spacing:0;padding:9px 12px;border-radius:9px;box-shadow:0 10px 28px -10px rgba(0,0,0,.5);opacity:0;visibility:hidden;transition:opacity .14s ease;z-index:60;pointer-events:none;text-align:left;white-space:normal;}
+  .term::before{content:"";position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--ink);opacity:0;visibility:hidden;transition:opacity .14s ease;z-index:60;}
+  .term:hover::after,.term:focus::after,.term.open::after,.term:hover::before,.term:focus::before,.term.open::before{opacity:1;visibility:visible;}
+  @media(max-width:560px){.term::after{max-width:200px;}}
+
+  /* expert / bakom verktyget */
+  .xp{display:grid;grid-template-columns:190px 1fr;gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:30px;margin:16px 0;}
+  @media(max-width:620px){.xp{grid-template-columns:1fr;text-align:center;}}
+  .xp img{width:100%;max-width:190px;height:auto;margin:0 auto;display:block;}
+  .xp h3{font-family:"Space Grotesk",sans-serif;font-size:21px;margin:0 0 8px;letter-spacing:-.01em;}
+  .xp p{font-size:14.5px;color:var(--ink-soft);margin:0 0 14px;}
+  .xp ul{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:9px;text-align:left;}
+  .xp li{font-size:14px;padding-left:22px;position:relative;color:var(--ink-soft);}
+  .xp li::before{content:"";position:absolute;left:0;top:7px;width:9px;height:9px;border-radius:3px;background:linear-gradient(135deg,var(--nis2),var(--dora));}
+  .xp li b{font-weight:600;color:var(--ink);}
+  .xp .xp-cta{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px;text-decoration:none;background:var(--ink);color:#fff;padding:12px 22px;border-radius:10px;}
+  .xp .xp-cta:hover{background:#16293b;}
+
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}}
 </style>
 </head>
@@ -517,6 +537,21 @@
 
   <p class="disclaimer">Vägledande verktyg, inte juridisk rådgivning. Den slutliga bedömningen av om en verksamhet omfattas avgörs av tillsynsmyndigheten och påverkas av undantag och sektorspecifika regler – t.ex. har DORA företräde för finansiella företag, och CER-entiteter pekas ut av myndighet oavsett storlek.</p>
 
+  <div class="sec-head" style="margin-top:46px"><span class="n">✦</span><h2>Bakom verktyget</h2></div>
+  <div class="xp">
+    <img src="cyberbob-emblem.png" alt="Cyberbob – Resilient by Design">
+    <div>
+      <h3>Byggt av säkerhetsexperter – med hjälp hela vägen</h3>
+      <p>Den här beredskapskollen är framtagen av specialister inom EU:s cyberregelverk. Behöver ni gå djupare än en självskattning hjälper vi er från kravställning till genomförande – även inom de mest känsliga områdena.</p>
+      <ul>
+        <li><b>Strategi &amp; compliance</b> – NIS2/cybersäkerhetslagen, DORA, CER och ISO 27001.</li>
+        <li><b>OT- &amp; IT-säkerhet</b> – säkerhetsarkitektur och IEC 62443 där industri och IT möts.</li>
+        <li><b>Säkerhetsskydd &amp; totalförsvar</b> – säkerhetsskyddslagen och krav på säkerhetskänslig verksamhet, t.ex. inom försvarssektorn.</li>
+      </ul>
+      <a class="xp-cta" href="#start">Kom igång – gör beredskapskollen →</a>
+    </div>
+  </div>
+
   <div class="footer">
     <span class="brand"><span class="mark"></span> Cyberbob · 2026</span>
     <span class="ver" id="verLabel"></span>
@@ -530,7 +565,7 @@
 //  Cyberbob · Beredskapskoll
 //  Versionering: höj APP_VERSION varje gång en ny fil genereras.
 // =====================================================================
-const APP_VERSION = "3.0";
+const APP_VERSION = "3.1";
 document.getElementById("verLabel").textContent = "v" + APP_VERSION;
 
 // Koppla in ert formulär här (Formspree, Tally, HubSpot eller egen endpoint).
@@ -544,6 +579,35 @@ const OPTS=[
   {v:0,   label:"Nej",    cls:"nej"},
   {v:0,   label:"Vet ej", cls:"vet"}
 ];
+
+const GLOSSARY={
+ "OT":"Operativ teknik (Operational Technology) - tekniken som styr fysiska processer i industrin, t.ex. i en fabrik eller ett elnät.",
+ "IT/OT":"Gränssnittet mellan kontorets IT-system och industrins styrsystem (OT).",
+ "PLC":"Programmerbart styrsystem (Programmable Logic Controller) som styr maskiner och processer i industrin.",
+ "RTU":"Fjärrterminalenhet (Remote Terminal Unit) som samlar in data och styr utrustning på distans.",
+ "HMI":"Operatörspanel (Human-Machine Interface) där personal övervakar och styr en process.",
+ "SCADA":"System för övervakning och styrning av industriella processer (Supervisory Control and Data Acquisition).",
+ "MFA":"Flerfaktorsautentisering - inloggning som kräver mer än bara lösenord, t.ex. även en kod eller app.",
+ "TLPT":"Hotbildsbaserad penetrationstestning (Threat-Led Penetration Testing) - avancerade attacktester som efterliknar verkliga angripare.",
+ "IKT":"Informations- och kommunikationsteknik (ICT) - it-system, nätverk och tjänster.",
+ "bastion/jumphost":"En säkrad mellanserver som all fjärråtkomst måste gå via, för bättre kontroll och loggning.",
+ "jumphost":"En säkrad mellanserver som fjärråtkomst går via, för bättre kontroll och loggning.",
+ "zoner & conduits":"Indelning av nätverket i säkra zoner med kontrollerade förbindelser mellan dem (enligt IEC 62443).",
+ "least privilege":"Principen att varje användare bara får exakt de behörigheter som behövs - inget mer.",
+ "IEC 62443":"Internationell standard för cybersäkerhet i industriella styr- och automationssystem (OT)."
+};
+function annotate(text){
+  const keys=Object.keys(GLOSSARY).sort((a,b)=>b.length-a.length);
+  const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  const re=new RegExp("(?<![\\wÅÄÖåäö])("+keys.map(esc).join("|")+")(?![\\wÅÄÖåäö])","g");
+  const used=new Set();
+  return text.replace(re,(m)=>{
+    if(used.has(m)) return m;
+    used.add(m);
+    const def=GLOSSARY[m]; if(!def) return m;
+    return '<span class="term" tabindex="0" data-tip="'+def+'">'+m+'</span>';
+  });
+}
 
 const NIS2_AREAS=[
   {id:"styrning", reg:"nis2", name:"Styrning & ledningsansvar", tag:"NIS2",
@@ -695,10 +759,10 @@ startBtn.addEventListener("click",()=>{
     const card=document.createElement("section");
     card.className="card module";
     card.dataset.reg=area.reg;
-    let html=`<p class="module-tag">${area.tag}</p><h3 class="m-name">${area.name}</h3><p class="m-sub">${area.sub}</p>`;
+    let html=`<p class="module-tag">${area.tag}</p><h3 class="m-name">${area.name}</h3><p class="m-sub">${annotate(area.sub)}</p>`;
     area.q.forEach(q=>{
       const qid="q"+(qc++);
-      html+=`<div class="q"><p class="q-text">${q}</p><div class="opts">`;
+      html+=`<div class="q"><p class="q-text">${annotate(q)}</p><div class="opts">`;
       OPTS.forEach((o,oi)=>{
         html+=`<div class="opt ${o.cls}"><input type="radio" name="${qid}" id="${qid}_${oi}" value="${o.v}" data-area="${area.id}" data-reg="${area.reg}"><label for="${qid}_${oi}">${o.label}</label></div>`;
       });
@@ -742,6 +806,13 @@ function updateMeter(){
   showBtn.textContent=(answered<totalQuestions)?`Visa min beredskapsrapport  (${answered}/${totalQuestions})`:"Visa min beredskapsrapport";
 }
 modulesEl.addEventListener("change",updateMeter);
+
+// tap-to-toggle tooltips (touch) + close on outside tap
+document.addEventListener("click",(e)=>{
+  const t=e.target.closest(".term");
+  document.querySelectorAll(".term.open").forEach(el=>{if(el!==t) el.classList.remove("open");});
+  if(t) t.classList.toggle("open");
+});
 
 // ---------- results ----------
 const BANDS=[
