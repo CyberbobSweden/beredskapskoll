@@ -530,7 +530,7 @@
 //  Cyberbob · Beredskapskoll
 //  Versionering: höj APP_VERSION varje gång en ny fil genereras.
 // =====================================================================
-const APP_VERSION = "2.8";
+const APP_VERSION = "2.9";
 document.getElementById("verLabel").textContent = "v" + APP_VERSION;
 
 // Koppla in ert formulär här (Formspree, Tally, HubSpot eller egen endpoint).
@@ -546,63 +546,63 @@ const OPTS=[
 ];
 
 const NIS2_AREAS=[
-  {id:"styrning", reg:"nis2", name:"Styrning & ledningsansvar", tag:"NIS2 · Art. 20 + anmälan",
+  {id:"styrning", reg:"nis2", name:"Styrning & ledningsansvar", tag:"NIS2",
    sub:"Lagen kräver att ni anmält er och att ledningen är utbildad och ytterst ansvarig.",
    q:["Har ni utsett en ansvarig och anmält verksamheten till tillsynsmyndigheten?",
       "Har ledning/styrelse genomgått cybersäkerhetsutbildning och godkänt era säkerhetsåtgärder?"]},
-  {id:"risk", reg:"nis2", name:"Riskhantering & policyer", tag:"NIS2 · Art. 21.2 a, f",
+  {id:"risk", reg:"nis2", name:"Riskhantering & policyer", tag:"NIS2",
    sub:"Systematisk riskanalys, en beslutad säkerhetspolicy och uppföljning av att åtgärderna fungerar.",
    q:["Genomför ni regelbundna, dokumenterade riskanalyser av era nätverks- och informationssystem?",
       "Finns en beslutad säkerhetspolicy, och utvärderar ni regelbundet om åtgärderna är effektiva?"]},
-  {id:"incident", reg:"nis2", name:"Incidenthantering & rapportering", tag:"NIS2 · Art. 21.2 b, Art. 23",
+  {id:"incident", reg:"nis2", name:"Incidenthantering & rapportering", tag:"NIS2",
    sub:"Betydande incidenter ska upptäckas, hanteras och rapporteras inom snäva tidsramar.",
    q:["Har ni en process för att upptäcka och hantera säkerhetsincidenter?",
       "Kan ni lämna tidig varning inom 24 h, rapport inom 72 h och slutrapport inom en månad?"]},
-  {id:"kontinuitet", reg:"nis2", name:"Kontinuitet, backup & krishantering", tag:"NIS2 · Art. 21.2 c",
+  {id:"kontinuitet", reg:"nis2", name:"Kontinuitet, backup & krishantering", tag:"NIS2",
    sub:"Säkerhetskopiering, katastrofåterställning och krishantering.",
    q:["Tar ni säkerhetskopior och testar regelbundet att ni kan återställa system och data?",
       "Finns en kontinuitets- och krishanteringsplan för allvarliga driftstörningar?"]},
-  {id:"leverantor", reg:"nis2", name:"Försörjningskedjans säkerhet", tag:"NIS2 · Art. 21.2 d",
+  {id:"leverantor", reg:"nis2", name:"Försörjningskedjans säkerhet", tag:"NIS2",
    sub:"Säkerhetskraven gäller även era leverantörer och underleverantörer.",
    q:["Ställer ni säkerhetskrav på och följer upp era IT- och tjänsteleverantörer?",
       "Har ni överblick över vilka leverantörer som är kritiska för er drift?"]},
-  {id:"utveckling", reg:"nis2", name:"Säker utveckling, drift & sårbarheter", tag:"NIS2 · Art. 21.2 e",
+  {id:"utveckling", reg:"nis2", name:"Säker utveckling, drift & sårbarheter", tag:"NIS2",
    sub:"Säkerhet vid anskaffning, utveckling och underhåll – inklusive sårbarhetshantering.",
    q:["Beaktas säkerhet vid anskaffning, utveckling och underhåll av era system?",
       "Har ni en process för att upptäcka, åtgärda och hantera sårbarheter (patchning)?"]},
-  {id:"hygien", reg:"nis2", name:"Cyberhygien & utbildning", tag:"NIS2 · Art. 21.2 g",
+  {id:"hygien", reg:"nis2", name:"Cyberhygien & utbildning", tag:"NIS2",
    sub:"Grundläggande cyberhygien och återkommande utbildning av personalen.",
    q:["Får personalen regelbunden utbildning i grundläggande cyberhygien?"]},
-  {id:"krypto", reg:"nis2", name:"Kryptografi & kryptering", tag:"NIS2 · Art. 21.2 h",
+  {id:"krypto", reg:"nis2", name:"Kryptografi & kryptering", tag:"NIS2",
    sub:"Policy och praktik för kryptering av känslig information.",
    q:["Krypterar ni känslig information systematiskt, både vid lagring och överföring?"]},
-  {id:"atkomst", reg:"nis2", name:"Åtkomst, personal & tillgångar", tag:"NIS2 · Art. 21.2 i",
+  {id:"atkomst", reg:"nis2", name:"Åtkomst, personal & tillgångar", tag:"NIS2",
    sub:"Personalsäkerhet, åtkomststyrning och hantering av tillgångar.",
    q:["Har ni styrd åtkomstkontroll med behörigheter efter behov (least privilege)?",
       "Har ni en aktuell förteckning över era informationstillgångar och system?"]},
-  {id:"auth", reg:"nis2", name:"Autentisering & säkrad kommunikation", tag:"NIS2 · Art. 21.2 j",
+  {id:"auth", reg:"nis2", name:"Autentisering & säkrad kommunikation", tag:"NIS2",
    sub:"Flerfaktor, säkrad kommunikation och nödkommunikation.",
    q:["Använder ni flerfaktorsautentisering för åtkomst till känsliga system?",
       "Har ni säkrade kommunikations- och nödkommunikationslösningar vid en kris?"]}
 ];
 
 const OT_AREAS=[
-  {id:"ot_inv", reg:"ot", name:"Tillgångsinventering OT", tag:"IEC 62443-2-1",
+  {id:"ot_inv", reg:"ot", name:"Tillgångsinventering OT", tag:"OT · IEC 62443",
    sub:"Du kan inte skydda det du inte känner till.",
    q:["Har ni en aktuell inventering av era OT-/styrsystem (PLC, RTU, HMI, SCADA)?"]},
-  {id:"ot_seg", reg:"ot", name:"IT/OT-segmentering", tag:"IEC 62443 · zoner & conduits",
+  {id:"ot_seg", reg:"ot", name:"IT/OT-segmentering", tag:"OT · IEC 62443",
    sub:"Tydlig uppdelning i zoner och kontrollerade förbindelser mellan IT och OT.",
    q:["Är OT-nätet segmenterat från IT-nätet med kontrollerade förbindelser (zoner & conduits)?"]},
-  {id:"ot_remote", reg:"ot", name:"Säker fjärråtkomst till OT", tag:"IEC 62443-3-3",
+  {id:"ot_remote", reg:"ot", name:"Säker fjärråtkomst till OT", tag:"OT · IEC 62443",
    sub:"Fjärråtkomst är en vanlig väg in i industrimiljöer.",
    q:["Är fjärråtkomst till OT-miljön starkt skyddad (MFA, bastion/jumphost, loggning)?"]},
-  {id:"ot_patch", reg:"ot", name:"Sårbarhets- & patchhantering i OT", tag:"IEC 62443-2-3",
+  {id:"ot_patch", reg:"ot", name:"Sårbarhets- & patchhantering i OT", tag:"OT · IEC 62443",
    sub:"Patchning i OT kräver hänsyn till drift och tillgänglighet.",
    q:["Har ni en process för sårbarhets- och patchhantering anpassad för OT-miljöns driftkrav?"]},
-  {id:"ot_mon", reg:"ot", name:"Övervakning & detektering i OT", tag:"IEC 62443-3-3",
+  {id:"ot_mon", reg:"ot", name:"Övervakning & detektering i OT", tag:"OT · IEC 62443",
    sub:"Förmåga att upptäcka avvikelser i industrinätet.",
    q:["Övervakar ni OT-nätet för avvikelser och misstänkt aktivitet?"]},
-  {id:"ot_sup", reg:"ot", name:"Säkerhetskrav på OT-leverantörer", tag:"IEC 62443-2-4",
+  {id:"ot_sup", reg:"ot", name:"Säkerhetskrav på OT-leverantörer", tag:"OT · IEC 62443",
    sub:"Integratörer och leverantörer ska uppfylla definierade säkerhetskrav.",
    q:["Ställer ni säkerhetskrav på era systemintegratörer och OT-leverantörer?"]}
 ];
