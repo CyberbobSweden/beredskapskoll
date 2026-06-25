@@ -274,6 +274,14 @@
   .xp .xp-cta{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px;text-decoration:none;background:var(--ink);color:#fff;padding:12px 22px;border-radius:10px;}
   .xp .xp-cta:hover{background:#16293b;}
 
+  /* anmälan-ruta */
+  .anm-prep{background:var(--surface-2);border:1px solid var(--line);border-left:3px solid var(--nis2);border-radius:0 9px 9px 0;padding:13px 16px;margin:12px 0;font-size:14px;}
+  .anm-prep b{font-family:"Space Grotesk",sans-serif;}
+  .anm-btn{display:inline-block;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:15px;text-decoration:none;background:var(--nis2);color:#fff;padding:12px 22px;border-radius:10px;margin:6px 0 4px;}
+  .anm-btn:hover{background:var(--nis2-deep);}
+  .anm-note{font-size:12.5px;color:var(--ink-soft);margin:10px 0 0;}
+  #anmBody p{font-size:14.5px;color:var(--ink-soft);margin:0 0 12px;}
+
   @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}html{scroll-behavior:auto;}}
 </style>
 </head>
@@ -520,6 +528,12 @@
       <div id="roadmap"></div>
     </div>
 
+    <div class="card" id="anmalanCard" style="display:none">
+      <p class="module-tag" id="anmTag">Nästa steg</p>
+      <h3 class="m-name" id="anmTitle"></h3>
+      <div id="anmBody"></div>
+    </div>
+
     <div class="cta">
       <h3>Vill ni ha en fullständig nulägesanalys?</h3>
       <p>Få rapporten skickad till er – med en konkret åtgärdsplan mot lagen, ISO 27001 och IEC 62443.</p>
@@ -565,12 +579,14 @@
 //  Cyberbob · Beredskapskoll
 //  Versionering: höj APP_VERSION varje gång en ny fil genereras.
 // =====================================================================
-const APP_VERSION = "3.1";
+const APP_VERSION = "3.2";
 document.getElementById("verLabel").textContent = "v" + APP_VERSION;
 
 // Koppla in ert formulär här (Formspree, Tally, HubSpot eller egen endpoint).
 // Lämna tomt för demoläge (visar bara bekräftelse).
 const FORM_ENDPOINT = "https://formspree.io/f/xreweyrk";
+// Officiell anmälningstjänst (Myndigheten för civilt försvar)
+const ANMALAN_URL = "https://www.mcf.se/sv/amnesomraden/informationssakerhet-och-cybersakerhet/krav-och-regler-inom-informationssakerhet-och-cybersakerhet/nis-direktivet/cybersakerhetslagen-nis2/att-anmala-en-verksamhet/";
 
 // ---------- modeldata ----------
 const OPTS=[
@@ -897,6 +913,37 @@ showBtn.addEventListener("click",()=>{
     areas: activeAreas.map(a=>({name:a.name, tag:a.tag, pct:Math.round((aS[a.id]/a.q.length)*100)})),
     roadmap: ranked.slice(0,3).map(r=>ROADMAP[r.id]).filter(Boolean)
   };
+
+  // ---- anmälan-ruta (officiell anmälan kan inte göras här – vi lotsar rätt) ----
+  (function(){
+    const card=document.getElementById("anmalanCard"), tag=document.getElementById("anmTag"),
+          title=document.getElementById("anmTitle"), body=document.getElementById("anmBody");
+    const sectorTxt=(sectorSel.selectedOptions[0]?sectorSel.selectedOptions[0].text:"").trim();
+    card.style.display="block";
+    if(scopeClass==="vasentlig"||scopeClass==="viktig"){
+      const klass=scopeClass==="vasentlig"?"Väsentlig entitet":"Viktig entitet";
+      tag.textContent="Nästa steg · Anmälan";
+      title.textContent="Anmäl er verksamhet till MCF";
+      body.innerHTML=
+        '<p>Verksamhetsutövare ska <b>själva</b> anmäla sig till Myndigheten för civilt försvar (MCF) via deras e-tjänst. MCF gör inte bedömningen åt er.</p>'+
+        '<div class="anm-prep">Att ta med till anmälan – er preliminära bedömning:<br><b>'+klass+'</b>'+(sectorTxt?' &middot; Sektor: '+sectorTxt:'')+'</div>'+
+        '<p>Formuläret frågar bl.a. om sektor, klassning (väsentlig/viktig) och kontaktperson. Inloggning sker med BankID, Freja+ eller utländskt eID.</p>'+
+        '<a class="anm-btn" href="'+ANMALAN_URL+'" target="_blank" rel="noopener">Till MCF:s anmälningstjänst &rarr;</a>'+
+        '<p class="anm-note">Vägledande verktyg – den slutliga bedömningen och anmälan gör ni själva. Frågor: nis2anmalan@mcf.se</p>';
+    } else if(scopeClass==="dora"){
+      tag.textContent="Nästa steg · Finans";
+      title.textContent="Anmälan för finansiella aktörer";
+      body.innerHTML=
+        '<p>Som finansiell aktör omfattas ni av <b>DORA</b>, som har företräde framför cybersäkerhetslagen. Ni anmäler er därför normalt inte till MCF för de delarna – tillsyn och rapportering sker via <b>Finansinspektionen</b> enligt DORA.</p>'+
+        '<a class="anm-btn" href="https://www.fi.se" target="_blank" rel="noopener">Läs om DORA hos Finansinspektionen &rarr;</a>';
+    } else {
+      tag.textContent="Nästa steg";
+      title.textContent="Behöver ni anmäla er?";
+      body.innerHTML=
+        '<p>Er bedömning tyder på att ni sannolikt inte omfattas och därmed inte behöver anmäla er. Gör ändå en egen noggrann bedömning – undantag finns. Är ni osäkra, kontakta tillsynsmyndigheten för er sektor eller MCF.</p>'+
+        '<a class="anm-btn" href="'+ANMALAN_URL+'" target="_blank" rel="noopener">Läs mer om anmälan hos MCF &rarr;</a>';
+    }
+  })();
 
   const rw=document.getElementById("resultWrap");rw.classList.add("show");
   rw.scrollIntoView({behavior:"smooth",block:"start"});
