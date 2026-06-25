@@ -530,7 +530,7 @@
 //  Cyberbob · Beredskapskoll
 //  Versionering: höj APP_VERSION varje gång en ny fil genereras.
 // =====================================================================
-const APP_VERSION = "2.9";
+const APP_VERSION = "3.0";
 document.getElementById("verLabel").textContent = "v" + APP_VERSION;
 
 // Koppla in ert formulär här (Formspree, Tally, HubSpot eller egen endpoint).
@@ -666,6 +666,7 @@ function evalScope(){
   }
   scopeOut.className="scope-out show "+cls;
   scopeOut.innerHTML=msg+also;
+  scopePlain=msg.replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
   scopeClass=cls;
   scopeReady=true;startBtn.disabled=false;
 }
@@ -675,7 +676,7 @@ sizeSel.addEventListener("change",onScopeChange);
 otSel.addEventListener("change",onScopeChange);
 
 // ---------- build assessment ----------
-let activeAreas=[], totalQuestions=0, lastReport=null, started=false;
+let activeAreas=[], totalQuestions=0, lastReport=null, started=false, scopePlain="";
 const modulesEl=document.getElementById("modules");
 const assessEl=document.getElementById("assessment");
 const showBtn=document.getElementById("showResult");
@@ -820,7 +821,7 @@ showBtn.addEventListener("click",()=>{
 
   lastReport={
     overall, band:band.t, bandSub:band.s,
-    scope: document.getElementById("scopeOut").textContent.trim(),
+    scope: scopePlain || document.getElementById("scopeOut").textContent.trim(),
     regs: Object.keys(regCounts).map(r=>({name:REG_LABEL[r].n, pct:Math.round((rS[r]/regCounts[r])*100)})),
     areas: activeAreas.map(a=>({name:a.name, tag:a.tag, pct:Math.round((aS[a.id]/a.q.length)*100)})),
     roadmap: ranked.slice(0,3).map(r=>ROADMAP[r.id]).filter(Boolean)
@@ -893,53 +894,54 @@ document.getElementById("dlBtn").addEventListener("click",()=>{
   const {jsPDF}=window.jspdf;
   const doc=new jsPDF({unit:"pt",format:"a4"});
   const pw=doc.internal.pageSize.getWidth(), ph=doc.internal.pageSize.getHeight();
-  const M=48; let y=64;
+  const M=48, CW=pw-M*2; let y=64;
+  const S=(s)=>(s==null?"":String(s)).replace(/↳/g,"").replace(/[–—]/g,"-").replace(/[^\x00-\xFF]/g,"").replace(/\s+/g," ").trim();
   const foot=()=>{doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(150,160,170);
-    doc.text("Cyberbob · 2026 · v"+APP_VERSION+"  ·  Vägledande verktyg, ej juridisk rådgivning",M,ph-28);};
+    doc.text(S("Cyberbob · 2026 · v"+APP_VERSION+"  ·  Vägledande verktyg, ej juridisk rådgivning"),M,ph-28);};
   const ensure=(n)=>{if(y+n>ph-50){foot();doc.addPage();y=64;}};
 
   doc.setFillColor(12,24,36);doc.rect(0,0,pw,10,'F');
   doc.setFont("helvetica","bold");doc.setFontSize(22);doc.setTextColor(12,24,36);
   doc.text("Beredskapsrapport",M,y);y+=20;
   doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(95,110,123);
-  doc.text("NIS2 · DORA · OT/IEC 62443     |     "+new Date().toLocaleDateString("sv-SE"),M,y);y+=14;
+  doc.text(S("NIS2 · DORA · OT/IEC 62443     |     "+new Date().toLocaleDateString("sv-SE")),M,y);y+=14;
   doc.setDrawColor(214,220,227);doc.line(M,y,pw-M,y);y+=26;
 
   // scope
   doc.setFontSize(10.5);doc.setTextColor(47,68,86);
-  const sc=doc.splitTextToSize(lastReport.scope,pw-2*M);
-  doc.text(sc,M,y);y+=sc.length*14+18;
+  const sc=doc.splitTextToSize(S(lastReport.scope),CW);
+  doc.text(sc,M,y);y+=sc.length*13+20;
 
   // overall
   const oc=rgbFor(lastReport.overall);
   doc.setFont("helvetica","bold");doc.setFontSize(38);doc.setTextColor(oc[0],oc[1],oc[2]);
   doc.text(lastReport.overall+"%",M,y+12);
-  doc.setFontSize(14);doc.setTextColor(12,24,36);doc.text(lastReport.band,M+130,y-4);
+  doc.setFontSize(14);doc.setTextColor(12,24,36);doc.text(S(lastReport.band),M+130,y-2);
   doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(95,110,123);
-  const bs=doc.splitTextToSize(lastReport.bandSub,pw-M-(M+130));doc.text(bs,M+130,y+10);
+  const bs=doc.splitTextToSize(S(lastReport.bandSub),CW-130);doc.text(bs,M+130,y+12);
   y+=Math.max(34,bs.length*12)+24;
 
   const heading=(t)=>{ensure(40);doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(12,24,36);doc.text(t,M,y);y+=8;doc.setDrawColor(228,233,238);doc.line(M,y,pw-M,y);y+=16;};
 
   heading("Per regelverk");
   lastReport.regs.forEach(r=>{ensure(20);const c=rgbFor(r.pct);
-    doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(40,55,68);doc.text(r.name,M,y);
+    doc.setFont("helvetica","normal");doc.setFontSize(11);doc.setTextColor(40,55,68);doc.text(S(r.name),M,y);
     doc.setFont("helvetica","bold");doc.setTextColor(c[0],c[1],c[2]);doc.text(r.pct+"%",pw-M,y,{align:"right"});y+=20;});
   y+=8;
 
   heading("Per område");
   lastReport.areas.forEach(a=>{ensure(20);const c=rgbFor(a.pct);
-    doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(40,55,68);doc.text(a.name,M,y);
-    doc.setFontSize(7.5);doc.setTextColor(150,160,170);doc.text(a.tag,M,y+10);
+    doc.setFont("helvetica","normal");doc.setFontSize(10.5);doc.setTextColor(40,55,68);doc.text(S(a.name),M,y);
+    doc.setFontSize(7.5);doc.setTextColor(150,160,170);doc.text(S(a.tag),M,y+10);
     doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(c[0],c[1],c[2]);doc.text(a.pct+"%",pw-M,y,{align:"right"});y+=24;});
   y+=8;
 
   heading("Era tre viktigaste insatser");
   lastReport.roadmap.forEach((it,i)=>{ensure(46);
     doc.setFont("helvetica","bold");doc.setFontSize(11);doc.setTextColor(15,118,110);
-    doc.text((i+1)+".  "+it.h,M,y);y+=15;
+    doc.text(S((i+1)+".  "+it.h),M,y);y+=15;
     doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(80,95,108);
-    const pp=doc.splitTextToSize(it.p,pw-2*M-14);doc.text(pp,M+14,y);y+=pp.length*12+14;});
+    const pp=doc.splitTextToSize(S(it.p),CW-14);doc.text(pp,M+14,y);y+=pp.length*12+14;});
 
   foot();
   doc.save("beredskapsrapport-cyberbob.pdf");
